@@ -6,17 +6,18 @@
   <title>NEXA ARCADE // 5-in-1 Mobile Game Hub</title>
   <style>
     :root {
-      --bg-primary: #070b14;
-      --bg-secondary: #0f172a;
-      --bg-card: #131c31;
-      --accent-cyan: #00f0ff;
-      --accent-emerald: #10b981;
-      --accent-purple: #8b5cf6;
-      --accent-amber: #f59e0b;
-      --accent-danger: #ef4444;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border-subtle: rgba(0, 240, 255, 0.18);
+      --bg-primary: #efe4d4;
+      --bg-secondary: #fff8ef;
+      --bg-card: #fffaf3;
+      --accent-cyan: #d6452d;
+      --accent-emerald: #1f7a68;
+      --accent-purple: #8c4a32;
+      --accent-amber: #c7921a;
+      --accent-danger: #b42318;
+      --text-main: #241910;
+      --text-muted: #7a6a5c;
+      --border-subtle: rgba(36, 25, 16, 0.12);
+      --ink: #241910;
     }
 
     * {
@@ -28,8 +29,8 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-primary);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      background: #e4d5c2;
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
@@ -41,24 +42,22 @@
       width: 100%;
       max-width: 480px;
       min-height: 100vh;
-      background: radial-gradient(circle at top, #111d38 0%, var(--bg-primary) 70%);
+      background: var(--bg-primary);
       position: relative;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 0 0 1px rgba(36, 25, 16, 0.08);
     }
 
-    /* ================= SPLASH PROMO SCREEN ================= */
     #splash-screen {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: radial-gradient(circle at 50% 20%, #162447 0%, #060911 85%);
+      background: #efe4d4;
       display: flex;
       justify-content: center;
-      align-items: center;
-      padding: 20px;
-      transition: opacity 0.5s ease, visibility 0.5s ease;
+      align-items: stretch;
+      padding: 18px 16px 22px;
     }
 
     .splash-container {
@@ -66,172 +65,161 @@
       max-width: 430px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 18px;
+      gap: 14px;
+    }
+
+    .splash-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
     }
 
     .badge-pill {
-      background: rgba(0, 240, 255, 0.12);
-      border: 1px solid var(--accent-cyan);
-      color: var(--accent-cyan);
+      background: var(--ink);
+      color: #fff8ef;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 1.5px;
-      padding: 5px 14px;
-      border-radius: 999px;
+      letter-spacing: 1.2px;
+      padding: 6px 12px;
+      border-radius: 8px;
       text-transform: uppercase;
-      animation: pulseGlow 2s infinite;
+    }
+
+    .splash-kicker {
+      font-size: 12px;
+      color: var(--accent-emerald);
+      font-weight: 700;
+      margin-top: 4px;
     }
 
     .splash-title {
-      font-size: 28px;
-      font-weight: 800;
-      line-height: 1.2;
-      background: linear-gradient(90deg, #ffffff, var(--accent-cyan), var(--accent-emerald));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 40px;
+      line-height: 0.95;
+      letter-spacing: -1px;
+      color: var(--ink);
+    }
+
+    .splash-title span {
+      color: var(--accent-cyan);
     }
 
     .splash-subtitle {
-      font-size: 13px;
+      font-size: 14px;
       color: var(--text-muted);
       line-height: 1.5;
-      max-width: 340px;
     }
 
     .promo-stage {
       width: 100%;
-      height: 250px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(0, 240, 255, 0.3);
-      border-radius: 20px;
+      height: 292px;
+      background: #2a1d18;
+      border-radius: 22px;
       position: relative;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 18px;
-      box-shadow: 0 12px 35px rgba(0, 240, 255, 0.12);
+      box-shadow: 0 16px 30px rgba(36, 25, 16, 0.16);
     }
-
-    .promo-bg-orb {
-      position: absolute;
-      width: 180px;
-      height: 180px;
-      border-radius: 50%;
-      filter: blur(45px);
-      opacity: 0.45;
-      animation: floatOrb 6s ease-in-out infinite alternate;
-      pointer-events: none;
-    }
-
-    .orb-1 { background: var(--accent-cyan); top: -40px; left: -30px; }
-    .orb-2 { background: var(--accent-purple); bottom: -40px; right: -30px; animation-delay: 2s; }
 
     .promo-slide {
-      position: relative;
-      z-index: 2;
+      position: absolute;
+      inset: 0;
       display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      height: 100%;
-      animation: slideFade 0.5s ease;
+      animation: slideFade 0.45s ease;
     }
 
     .promo-slide.active {
-      display: flex;
+      display: block;
     }
 
-    .promo-icon-box {
-      width: 72px;
-      height: 72px;
-      border-radius: 18px;
-      background: rgba(0, 240, 255, 0.1);
-      border: 1px solid rgba(0, 240, 255, 0.4);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 36px;
-      margin-bottom: 12px;
-      animation: bounceIcon 2s infinite ease-in-out;
+    .promo-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
-    .promo-slide h3 {
-      font-size: 18px;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 6px;
+    .promo-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 54px 16px 34px;
+      background: linear-gradient(transparent, rgba(36, 25, 16, 0.88));
+      color: #fff8ef;
     }
 
-    .promo-slide p {
-      font-size: 12.5px;
-      color: #cbd5e1;
-      max-width: 290px;
-      line-height: 1.45;
+    .promo-caption h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+
+    .promo-caption p {
+      font-size: 13px;
+      line-height: 1.4;
+      color: #f0e2d4;
+      max-width: 320px;
     }
 
     .promo-dots {
-      position: relative;
-      z-index: 2;
+      position: absolute;
+      left: 16px;
+      bottom: 12px;
+      z-index: 3;
       display: flex;
-      justify-content: center;
-      gap: 7px;
+      gap: 6px;
     }
 
     .promo-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 248, 239, 0.4);
       transition: all 0.3s ease;
     }
 
     .promo-dot.active {
       width: 22px;
       border-radius: 999px;
-      background: var(--accent-cyan);
+      background: #fff8ef;
     }
 
     .feature-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      width: 100%;
     }
 
     .feature-item {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      padding: 8px 4px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 6px;
       font-size: 11px;
-      color: #e2e8f0;
-      font-weight: 600;
+      color: var(--ink);
+      font-weight: 700;
+      text-align: center;
     }
 
     .enter-btn {
       width: 100%;
+      margin-top: auto;
       padding: 16px;
       border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--accent-cyan), #0284c7);
-      color: #04101f;
+      border-radius: 16px;
+      background: var(--accent-cyan);
+      color: #fff8ef;
       font-size: 16px;
       font-weight: 800;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.4px;
       cursor: pointer;
-      box-shadow: 0 0 25px rgba(0, 240, 255, 0.45);
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
-      text-transform: uppercase;
     }
 
     .enter-btn:active {
-      transform: scale(0.97);
+      transform: scale(0.98);
     }
 
-    /* ================= 8-SECOND LOADING SCREEN ================= */
     #loading-screen {
       position: fixed;
       inset: 0;
@@ -249,7 +237,7 @@
       width: 74px;
       height: 74px;
       border-radius: 50%;
-      border: 4px solid rgba(0, 240, 255, 0.15);
+      border: 4px solid rgba(214, 69, 45, 0.16);
       border-top-color: var(--accent-cyan);
       border-right-color: var(--accent-emerald);
       animation: spin 1s linear infinite;
@@ -257,8 +245,9 @@
     }
 
     .loading-percent {
-      font-size: 34px;
-      font-weight: 800;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 36px;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: var(--accent-cyan);
       margin-bottom: 6px;
@@ -275,88 +264,67 @@
       width: 100%;
       max-width: 340px;
       height: 10px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(36, 25, 16, 0.08);
       border-radius: 999px;
       overflow: hidden;
-      border: 1px solid rgba(0, 240, 255, 0.25);
     }
 
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald));
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-amber));
       border-radius: 999px;
       transition: width 0.1s linear;
     }
 
-    /* ================= MAIN HUB ================= */
     header {
-      padding: 16px 18px;
+      padding: 16px 18px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid var(--border-subtle);
-      background: rgba(7, 11, 20, 0.85);
-      backdrop-filter: blur(10px);
+      background: var(--bg-primary);
       position: sticky;
       top: 0;
       z-index: 20;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      color: #050a14;
-      font-size: 16px;
-    }
-
     .brand-text h1 {
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      line-height: 1;
     }
 
     .brand-text span {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--accent-emerald);
       display: block;
+      margin-top: 4px;
+      font-weight: 700;
     }
 
     .total-wallet {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      padding: 6px 12px;
-      border-radius: 12px;
+      background: var(--ink);
+      color: #fff8ef;
+      padding: 8px 12px;
+      border-radius: 14px;
       text-align: right;
     }
 
     .total-wallet small {
       display: block;
       font-size: 10px;
-      color: var(--text-muted);
+      color: #d8c3b0;
       text-transform: uppercase;
     }
 
     .total-wallet strong {
-      font-size: 14px;
-      color: var(--accent-amber);
+      font-size: 16px;
+      color: #f2c14e;
       font-variant-numeric: tabular-nums;
     }
 
     .hub-content {
-      padding: 18px;
+      padding: 8px 16px 18px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -364,107 +332,102 @@
     }
 
     .hub-banner {
-      background: linear-gradient(135deg, rgba(0, 240, 255, 0.14), rgba(139, 92, 246, 0.14));
-      border: 1px solid rgba(0, 240, 255, 0.25);
-      border-radius: 16px;
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      background: var(--ink);
+      color: #fff8ef;
+      border-radius: 18px;
+      padding: 16px;
     }
 
     .hub-banner h2 {
-      font-size: 15px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
       margin-bottom: 4px;
     }
 
     .hub-banner p {
-      font-size: 12px;
-      color: var(--text-muted);
+      font-size: 13px;
+      color: #d8c3b0;
     }
 
     .game-grid {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 12px;
     }
 
     .game-card {
       background: var(--bg-card);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      overflow: hidden;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
     }
 
     .game-card:active {
       transform: scale(0.98);
-      border-color: var(--accent-cyan);
     }
 
     .game-thumb {
-      width: 58px;
-      height: 58px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      flex-shrink: 0;
+      width: 100%;
+      height: 96px;
+      background: #2a1d18;
+    }
+
+    .game-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .game-info {
-      flex: 1;
-      min-width: 0;
+      padding: 10px 10px 4px;
     }
 
     .game-info h3 {
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 14px;
+      font-weight: 800;
       margin-bottom: 3px;
     }
 
     .game-info p {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--text-muted);
-      line-height: 1.4;
+      line-height: 1.35;
     }
 
     .game-meta {
       display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 4px;
-      flex-shrink: 0;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 10px 10px;
     }
 
     .best-score {
       font-size: 11px;
       color: var(--accent-amber);
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
     .play-chip {
       font-size: 11px;
-      font-weight: 700;
-      color: #04101f;
+      font-weight: 800;
+      color: #fff8ef;
       background: var(--accent-cyan);
       border-radius: 999px;
       padding: 4px 10px;
     }
 
     .hub-footer {
-      padding: 8px 4px 18px;
+      padding: 4px 4px 10px;
       text-align: center;
       font-size: 11px;
       color: var(--text-muted);
     }
 
-    /* ================= GAME VIEW ================= */
     #game-view {
       display: none;
       flex: 1;
@@ -477,16 +440,15 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border-subtle);
-      background: rgba(7, 11, 20, 0.9);
+      padding: 14px 16px;
+      background: var(--bg-primary);
     }
 
     .back-btn, .ghost-btn {
       border: 1px solid var(--border-subtle);
       background: var(--bg-card);
       color: var(--text-main);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 8px 12px;
       font-size: 12px;
       font-weight: 700;
@@ -494,8 +456,8 @@
     }
 
     .game-toolbar h2 {
-      font-size: 14px;
-      font-weight: 800;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
       text-align: center;
       flex: 1;
     }
@@ -503,7 +465,7 @@
     .live-score {
       min-width: 54px;
       text-align: right;
-      font-size: 13px;
+      font-size: 16px;
       font-weight: 800;
       color: var(--accent-cyan);
       font-variant-numeric: tabular-nums;
@@ -513,7 +475,7 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      padding: 12px 14px 18px;
+      padding: 8px 14px 18px;
       gap: 12px;
       min-height: 0;
     }
@@ -542,9 +504,8 @@
       width: 100%;
       max-width: 420px;
       height: auto;
-      background: #0b1220;
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
+      background: #2a1d18;
+      border-radius: 18px;
       touch-action: none;
       display: block;
     }
@@ -578,13 +539,11 @@
       color: var(--text-muted);
     }
 
-    /* 2048 + memory boards */
     .tile-board {
       width: min(100%, 360px);
       aspect-ratio: 1;
-      background: #0b1220;
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
+      background: #2a1d18;
+      border-radius: 18px;
       padding: 10px;
       display: grid;
       gap: 8px;
@@ -599,26 +558,26 @@
       justify-content: center;
       font-weight: 800;
       font-size: 22px;
-      background: #1b2740;
-      color: #e2e8f0;
+      background: #3b2a22;
+      color: #fff8ef;
     }
 
-    .tile.v2 { background: #164e63; }
-    .tile.v4 { background: #0e7490; }
-    .tile.v8 { background: #0f766e; }
-    .tile.v16 { background: #047857; }
-    .tile.v32 { background: #b45309; }
-    .tile.v64 { background: #c2410c; }
-    .tile.v128 { background: #7c3aed; font-size: 18px; }
-    .tile.v256 { background: #6d28d9; font-size: 18px; }
-    .tile.v512 { background: #0369a1; font-size: 18px; }
-    .tile.v1024 { background: #0e7490; font-size: 15px; }
-    .tile.v2048 { background: var(--accent-cyan); color: #04101f; font-size: 15px; }
+    .tile.v2 { background: #f0c7a4; color: #241910; }
+    .tile.v4 { background: #e39a72; color: #241910; }
+    .tile.v8 { background: #d6452d; }
+    .tile.v16 { background: #c7921a; color: #241910; }
+    .tile.v32 { background: #1f7a68; }
+    .tile.v64 { background: #8c4a32; }
+    .tile.v128 { background: #b42318; font-size: 18px; }
+    .tile.v256 { background: #7a3418; font-size: 18px; }
+    .tile.v512 { background: #165e50; font-size: 18px; }
+    .tile.v1024 { background: #241910; font-size: 15px; }
+    .tile.v2048 { background: #f2c14e; color: #241910; font-size: 15px; }
 
     .mem-card {
       border: none;
       border-radius: 12px;
-      background: #1b2740;
+      background: #3b2a22;
       color: transparent;
       font-size: 26px;
       cursor: pointer;
@@ -628,13 +587,13 @@
       color: #fff;
     }
 
-    .mem-card.open { background: #164e63; }
-    .mem-card.matched { background: #065f46; }
+    .mem-card.open { background: #d6452d; }
+    .mem-card.matched { background: #1f7a68; }
 
     .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(7, 11, 20, 0.82);
+      background: rgba(36, 25, 16, 0.55);
       display: none;
       align-items: center;
       justify-content: center;
@@ -648,14 +607,14 @@
       width: 100%;
       max-width: 320px;
       background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
       border-radius: 18px;
       padding: 22px 18px;
       text-align: center;
     }
 
     .overlay-card h3 {
-      font-size: 20px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
       margin-bottom: 8px;
     }
 
@@ -681,38 +640,21 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent-cyan), #0284c7);
-      color: #04101f;
+      background: var(--accent-cyan);
+      color: #fff8ef;
     }
 
     .btn-secondary {
-      background: #1e293b;
+      background: #efe4d4;
       color: var(--text-main);
-      border: 1px solid var(--border-subtle) !important;
     }
 
     .hidden { display: none !important; }
-
     #app-shell.in-game header { display: none; }
 
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 0 rgba(0, 240, 255, 0); }
-      50% { box-shadow: 0 0 16px rgba(0, 240, 255, 0.45); }
-    }
-
-    @keyframes floatOrb {
-      from { transform: translate(0, 0); }
-      to { transform: translate(18px, 12px); }
-    }
-
     @keyframes slideFade {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes bounceIcon {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     @keyframes spin {
@@ -723,38 +665,50 @@
 <body>
   <div id="splash-screen">
     <div class="splash-container">
-      <div class="badge-pill">5 Games • One Hub</div>
-      <h1 class="splash-title">NEXA ARCADE</h1>
-      <p class="splash-subtitle">A pocket arcade with five bite-sized games. Play instantly, chase high scores, and stack arcade coins on this device.</p>
+      <div class="splash-top">
+        <div>
+          <div class="badge-pill">5 Games • One Hub</div>
+          <div class="splash-kicker">Pocket arcade</div>
+        </div>
+      </div>
+      <h1 class="splash-title">NEXA<br /><span>ARCADE</span></h1>
+      <p class="splash-subtitle">Five short games, one warm little cabinet. Play offline, keep scores, and collect arcade coins on this device.</p>
 
       <div class="promo-stage">
-        <div class="promo-bg-orb orb-1"></div>
-        <div class="promo-bg-orb orb-2"></div>
-
         <div class="promo-slide active">
-          <div class="promo-icon-box">🐍</div>
-          <h3>Neon Snake</h3>
-          <p>Swipe or tap the pad, eat cores, and keep the trail from crashing into itself.</p>
+          <img src="images/snake.svg" alt="Neon Snake cover art" />
+          <div class="promo-caption">
+            <h3>Neon Snake</h3>
+            <p>Swipe or tap the pad, eat fruit, and keep the trail from crashing into itself.</p>
+          </div>
         </div>
         <div class="promo-slide">
-          <div class="promo-icon-box">🔢</div>
-          <h3>2048 Pulse</h3>
-          <p>Slide matching tiles, merge upward, and chase the 2048 core.</p>
+          <img src="images/g2048.svg" alt="2048 Pulse cover art" />
+          <div class="promo-caption">
+            <h3>2048 Pulse</h3>
+            <p>Slide matching tiles, merge upward, and chase the 2048 tile.</p>
+          </div>
         </div>
         <div class="promo-slide">
-          <div class="promo-icon-box">🧠</div>
-          <h3>Memory Grid</h3>
-          <p>Flip pairs, remember positions, and clear the board in as few moves as you can.</p>
+          <img src="images/memory.svg" alt="Memory Grid cover art" />
+          <div class="promo-caption">
+            <h3>Memory Grid</h3>
+            <p>Flip pairs, remember positions, and clear the board in as few moves as you can.</p>
+          </div>
         </div>
         <div class="promo-slide">
-          <div class="promo-icon-box">🧱</div>
-          <h3>Brick Storm</h3>
-          <p>Drag the paddle, bounce the ball, and smash every brick before lives run out.</p>
+          <img src="images/brick.svg" alt="Brick Storm cover art" />
+          <div class="promo-caption">
+            <h3>Brick Storm</h3>
+            <p>Drag the paddle, bounce the ball, and smash every brick before lives run out.</p>
+          </div>
         </div>
         <div class="promo-slide">
-          <div class="promo-icon-box">🚀</div>
-          <h3>Sky Tap</h3>
-          <p>Tap to climb, thread the gates, and keep the rocket in the air.</p>
+          <img src="images/sky.svg" alt="Sky Tap cover art" />
+          <div class="promo-caption">
+            <h3>Sky Tap</h3>
+            <p>Tap to climb, thread the gates, and keep the rocket in the air.</p>
+          </div>
         </div>
 
         <div class="promo-dots">
@@ -779,7 +733,7 @@
   <div id="loading-screen">
     <div class="loader-ring"></div>
     <div class="loading-percent" id="loading-percent">0%</div>
-    <div class="loading-status" id="loading-status">Booting arcade kernel...</div>
+    <div class="loading-status" id="loading-status">Warming up the cabinets...</div>
     <div class="progress-track">
       <div class="progress-fill" id="progress-fill"></div>
     </div>
@@ -787,12 +741,9 @@
 
   <div class="app-shell" id="app-shell">
     <header>
-      <div class="brand">
-        <div class="brand-logo">N</div>
-        <div class="brand-text">
-          <h1>NEXA ARCADE</h1>
-          <span>5-in-1 Hub</span>
-        </div>
+      <div class="brand-text">
+        <h1>NEXA ARCADE</h1>
+        <span>Five cabinets</span>
       </div>
       <div class="total-wallet">
         <small>Arcade Coins</small>
@@ -802,11 +753,8 @@
 
     <section class="hub-content" id="hub-view">
       <div class="hub-banner">
-        <div>
-          <h2>Pick a cabinet</h2>
-          <p>Scores and coins stay on this device.</p>
-        </div>
-        <div>🎮</div>
+        <h2>Choose a game</h2>
+        <p>Covers switch on the opening screen. Scores stay on this device.</p>
       </div>
       <div class="game-grid" id="game-grid"></div>
       <div class="hub-footer">Play for fun. Coins are in-game only and have no cash value.</div>
@@ -843,11 +791,11 @@
 
   <script>
     const GAMES = [
-      { id: "snake", name: "Neon Snake", icon: "🐍", color: "linear-gradient(135deg,#083344,#0e7490)", blurb: "Swipe, eat, grow, survive." },
-      { id: "g2048", name: "2048 Pulse", icon: "🔢", color: "linear-gradient(135deg,#312e81,#6d28d9)", blurb: "Merge tiles up to 2048." },
-      { id: "memory", name: "Memory Grid", icon: "🧠", color: "linear-gradient(135deg,#064e3b,#059669)", blurb: "Match every pair." },
-      { id: "brick", name: "Brick Storm", icon: "🧱", color: "linear-gradient(135deg,#7c2d12,#ea580c)", blurb: "Break every brick." },
-      { id: "sky", name: "Sky Tap", icon: "🚀", color: "linear-gradient(135deg,#1e3a8a,#2563eb)", blurb: "Tap through the gates." }
+      { id: "snake", name: "Neon Snake", image: "images/snake.svg", blurb: "Swipe, eat, grow, survive." },
+      { id: "g2048", name: "2048 Pulse", image: "images/g2048.svg", blurb: "Merge tiles up to 2048." },
+      { id: "memory", name: "Memory Grid", image: "images/memory.svg", blurb: "Match every pair." },
+      { id: "brick", name: "Brick Storm", image: "images/brick.svg", blurb: "Break every brick." },
+      { id: "sky", name: "Sky Tap", image: "images/sky.svg", blurb: "Tap through the gates." }
     ];
 
     const STORE_COINS = "nexa-arcade-coins";
@@ -886,7 +834,7 @@
       saveCoins();
       gameGrid.innerHTML = GAMES.map((game) => `
         <article class="game-card" data-game="${game.id}">
-          <div class="game-thumb" style="background:${game.color}">${game.icon}</div>
+          <div class="game-thumb"><img src="${game.image}" alt="${game.name} cover" /></div>
           <div class="game-info">
             <h3>${game.name}</h3>
             <p>${game.blurb}</p>
@@ -1025,9 +973,9 @@
       }
 
       function draw() {
-        ctx.fillStyle = "#0b1220";
+        ctx.fillStyle = "#2a1d18";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.strokeStyle = "rgba(0,240,255,0.08)";
+        ctx.strokeStyle = "rgba(255,248,239,0.06)";
         for (let i = 0; i <= cells; i++) {
           ctx.beginPath();
           ctx.moveTo(i * size, 0);
@@ -1038,12 +986,12 @@
           ctx.lineTo(canvas.width, i * size);
           ctx.stroke();
         }
-        ctx.fillStyle = "#f59e0b";
+        ctx.fillStyle = "#d6452d";
         ctx.beginPath();
         ctx.arc(food.x * size + size / 2, food.y * size + size / 2, 6, 0, Math.PI * 2);
         ctx.fill();
         snake.forEach((p, i) => {
-          ctx.fillStyle = i === 0 ? "#00f0ff" : "#10b981";
+          ctx.fillStyle = i === 0 ? "#f2c14e" : "#1f7a68";
           ctx.fillRect(p.x * size + 1, p.y * size + 1, size - 2, size - 2);
         });
       }
@@ -1280,10 +1228,11 @@
       const ctx = canvas.getContext("2d");
       const paddle = { w: 78, h: 12, x: 141, y: 430 };
       const ball = { x: 180, y: 400, r: 7, vx: 2.4, vy: -3.2 };
+      const palette = ["#d6452d", "#c7921a", "#1f7a68", "#e39a72", "#8c4a32"];
       const bricks = [];
       for (let r = 0; r < 5; r++) {
         for (let c = 0; c < 6; c++) {
-          bricks.push({ x: 16 + c * 56, y: 28 + r * 24, w: 50, h: 16, live: true, hue: 160 + r * 18 });
+          bricks.push({ x: 16 + c * 56, y: 28 + r * 24, w: 50, h: 16, live: true, color: palette[r] });
         }
       }
       let lives = 3;
@@ -1319,19 +1268,19 @@
 
       function loop() {
         if (!running) return;
-        ctx.fillStyle = "#0b1220";
+        ctx.fillStyle = "#2a1d18";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
         bricks.forEach((b) => {
           if (!b.live) return;
-          ctx.fillStyle = `hsl(${b.hue} 90% 55%)`;
+          ctx.fillStyle = b.color;
           ctx.fillRect(b.x, b.y, b.w, b.h);
         });
 
-        ctx.fillStyle = "#00f0ff";
+        ctx.fillStyle = "#f2c14e";
         ctx.fillRect(paddle.x, paddle.y, paddle.w, paddle.h);
         ctx.beginPath();
-        ctx.fillStyle = "#f8fafc";
+        ctx.fillStyle = "#fff8ef";
         ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
         ctx.fill();
 
@@ -1428,9 +1377,9 @@
 
       function loop() {
         if (!running) return;
-        ctx.fillStyle = "#071526";
+        ctx.fillStyle = "#3a241c";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = "#0ea5e9";
+        ctx.fillStyle = "#1f7a68";
         ctx.fillRect(0, 430, canvas.width, 30);
 
         if (started) {
@@ -1448,7 +1397,7 @@
         }
 
         gates.forEach((g) => {
-          ctx.fillStyle = "#10b981";
+          ctx.fillStyle = "#c7921a";
           ctx.fillRect(g.x, 0, 28, g.top);
           ctx.fillRect(g.x, g.top + g.gap, 28, 430 - (g.top + g.gap));
           if (!g.passed && g.x + 28 < bird.x) {
@@ -1484,7 +1433,6 @@
       };
     }
 
-    // Splash carousel
     const slides = [...document.querySelectorAll(".promo-slide")];
     const dots = [...document.querySelectorAll(".promo-dot")];
     let slideIndex = 0;
@@ -1500,10 +1448,10 @@
       splash.style.display = "none";
       loading.style.display = "flex";
       const statuses = [
-        "Booting arcade kernel...",
-        "Loading game engines...",
+        "Warming up the cabinets...",
+        "Hanging the game posters...",
         "Preparing touch controls...",
-        "Syncing local scores...",
+        "Reading local scores...",
         "Opening the hub..."
       ];
       const started = Date.now();

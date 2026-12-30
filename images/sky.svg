@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Sky Tap cover">
+  <defs>
+    <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4c9a0"/>
+      <stop offset="0.55" stop-color="#e89a78"/>
+      <stop offset="1" stop-color="#d6452d"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#dusk)"/>
+  <circle cx="640" cy="90" r="42" fill="#fff3d2"/>
+  <rect x="210" y="0" width="54" height="180" fill="#1f7a68"/>
+  <rect x="210" y="290" width="54" height="160" fill="#1f7a68"/>
+  <rect x="470" y="0" width="54" height="120" fill="#1f7a68"/>
+  <rect x="470" y="240" width="54" height="210" fill="#1f7a68"/>
+  <g transform="translate(300 200) rotate(-18)">
+    <ellipse cx="50" cy="28" rx="48" ry="18" fill="#fffaf3"/>
+    <polygon points="90,28 128,18 128,38" fill="#d6452d"/>
+    <circle cx="38" cy="28" r="6" fill="#1f7a68"/>
+    <polygon points="8,28 -18,8 8,18" fill="#c7921a"/>
+    <polygon points="8,28 -18,48 8,38" fill="#c7921a"/>
+  </g>
+  <rect x="0" y="410" width="800" height="40" fill="#241910" opacity="0.25"/>
+</svg>
